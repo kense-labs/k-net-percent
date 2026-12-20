@@ -1,6 +1,6 @@
 # k-net-percent
 
-K0417 · 网址百分号编码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0417 · 网址百分号编码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 3986 网址百分号编码与严格解码，支持最大输出长度预算及无损往返校验。
 
@@ -11,7 +11,7 @@ RFC 3986 网址百分号编码与严格解码，支持最大输出长度预算�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import net_percent;`：
 
 ```sh
-k add kense-labs/k-net-percent --version "^0.1.0"
+k add kense-labs/k-net-percent --version "^0.1.1"
 k lock
 k audit
 ```
