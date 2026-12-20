@@ -1,4 +1,4 @@
-namespace core;
+namespace net_percent_core;
 import std;
 
 fn is_unreserved(b: u8) -> bool {

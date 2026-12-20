@@ -1,6 +1,6 @@
 namespace net_percent;
 import std;
-import .internal.core;
+import .internal.net_percent_core;
 
 struct PercentResult {
     ok:            bool = false,
@@ -17,7 +17,7 @@ fn percent_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn encode_component(input: const u8[:], max_out: i64, out: u8[>..]&) -> PercentResult {
-    let needed = core::encoded_len(input);
+    let needed = net_percent_core::encoded_len(input);
     if max_out < 0 || needed > max_out {
         return PercentResult { ok: false, rc: 1, encoded_bytes: needed, .. };
     }
@@ -25,12 +25,12 @@ fn encode_component(input: const u8[:], max_out: i64, out: u8[>..]&) -> PercentR
     var esc: i64 = 0;
     for i in input.len {
         let b = input[i];
-        if core::is_unreserved(b) {
+        if net_percent_core::is_unreserved(b) {
             out.push(b);
         } else {
             out.push(37); // '%'
-            out.push(core::hex_upper((b as i64) / 16));
-            out.push(core::hex_upper((b as i64) % 16));
+            out.push(net_percent_core::hex_upper((b as i64) / 16));
+            out.push(net_percent_core::hex_upper((b as i64) % 16));
             esc += 1;
         }
     }
@@ -47,8 +47,8 @@ fn decode_component(input: const u8[:], out: u8[>..]&) -> PercentResult {
             if i + 2 >= input.len {
                 return PercentResult { ok: false, rc: 2, .. };
             }
-            let hi = core::hex_decode(input[i + 1]);
-            let lo = core::hex_decode(input[i + 2]);
+            let hi = net_percent_core::hex_decode(input[i + 1]);
+            let lo = net_percent_core::hex_decode(input[i + 2]);
             if hi < 0 || lo < 0 {
                 return PercentResult { ok: false, rc: 2, .. };
             }
