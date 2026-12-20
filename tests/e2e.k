@@ -21,5 +21,14 @@ fn main() {
     var exact: u8[>..] = [];
     let r2 = net_percent::encode_component("a b", 5, exact);
     assert(r2.ok && exact[..] == "a%20b");
+    // diagnostic coverage
+    assert(net_percent::percent_diagnostic(0) == "ok");
+    assert(net_percent::percent_diagnostic(1) == "output_limit_exceeded");
+    assert(net_percent::percent_diagnostic(2) == "invalid_percent_escape");
+    assert(net_percent::percent_diagnostic(99) == "unknown_percent_error");
+    assert(net_percent::percent_diagnostic(-1) == "unknown_percent_error");
+    // edge coverage
+    let e3 = net_percent::decode_component("bad%2", keep);
+    assert(!e3.ok && e3.rc == 2);
     print("E2E OK");
 }
