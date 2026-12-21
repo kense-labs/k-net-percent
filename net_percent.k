@@ -9,14 +9,14 @@ struct PercentResult {
     escaped_count: i64  = 0,
 }
 
-fn percent_diagnostic(rc: i64) -> const u8[:] {
+inline fn percent_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "output_limit_exceeded"; }
     if rc == 2 { return "invalid_percent_escape"; }
     return "unknown_percent_error";
 }
 
-fn encode_component(input: const u8[:], max_out: i64, out: u8[>..]&) -> PercentResult {
+inline fn encode_component(input: const u8[:], max_out: i64, out: u8[>..]&) -> PercentResult {
     let needed = net_percent_core::encoded_len(input);
     if max_out < 0 || needed > max_out {
         return PercentResult { ok: false, rc: 1, encoded_bytes: needed, .. };
@@ -29,15 +29,15 @@ fn encode_component(input: const u8[:], max_out: i64, out: u8[>..]&) -> PercentR
             out.push(b);
         } else {
             out.push(37); // '%'
-            out.push(net_percent_core::hex_upper((b as i64) / 16));
-            out.push(net_percent_core::hex_upper((b as i64) % 16));
+            out.push(net_percent_core::hex_upper((b as i64) >> 4));
+            out.push(net_percent_core::hex_upper((b as i64) & 15));
             esc += 1;
         }
     }
     return PercentResult { ok: true, rc: 0, encoded_bytes: out.len, escaped_count: esc };
 }
 
-fn decode_component(input: const u8[:], out: u8[>..]&) -> PercentResult {
+inline fn decode_component(input: const u8[:], out: u8[>..]&) -> PercentResult {
     var tmp: u8[>..] = [];
     var i:   i64     = 0;
     var esc: i64     = 0;
